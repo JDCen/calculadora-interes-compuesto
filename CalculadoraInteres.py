@@ -1,4 +1,3 @@
-
 def diccionario():
     """Diccionario con las tasas efectivas anuales de los bancos."""
     entidades = {
