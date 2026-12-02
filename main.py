@@ -1,3 +1,5 @@
+from grafica import graficar_bancos
+
 def diccionario():
     """Diccionario con las tasas efectivas anuales de los bancos."""
     entidades = {
@@ -36,48 +38,30 @@ def aproximar_e_taylor_rec(k=20):
         + aproximar_e_taylor_rec(k - 1)
     )
 
-
 def comparar_bancos(capital_inicial, meses):
-    """Calcula el valor futuro con todas las entidades financieras."""
-
     entidades = diccionario()
 
-    print("\n===== COMPARACION DE INVERSIONES =====")
-    print(f"Capital inicial: ${capital_inicial:,.2f}")
-    print(f"Tiempo: {meses} meses\n")
+    nombres = []
+    ganancias = []
 
-    print(
-        f"{'Entidad':<22}"
-        f"{'Tasa mensual':<18}"
-        f"{'Valor futuro':<20}"
-        f"{'Ganancia':<18}"
-    )
-
-    print("-" * 78)
+    print("\nComparación de bancos:")
+    print(f"{'Banco':<20} {'Tasa mensual':<15} {'Valor futuro':<18} {'Ganancia':<15}")
 
     for datos in entidades.values():
-
         banco = datos["nombre"]
         tasa_ea = datos["tasa_ea"]
 
-        tasa_mensual = (
-            ((1 + tasa_ea / 100) ** (1 / 12) - 1) * 100
-        )
+        tasa_mensual = ((1 + tasa_ea / 100) ** (1 / 12) - 1) * 100
 
-        vf = valor_futuro(
-            capital_inicial,
-            tasa_mensual,
-            meses
-        )
-
+        vf = valor_futuro(capital_inicial, tasa_mensual, meses)
         ganancia = vf - capital_inicial
 
-        print(
-            f"{banco:<22}"
-            f"{tasa_mensual:<18.4f}"
-            f"${vf:<19,.2f}"
-            f"${ganancia:<17,.2f}"
-        )
+        print(f"{banco:<20} {tasa_mensual:<15.4f} ${vf:<17.2f} ${ganancia:<14.2f}")
+
+        nombres.append(banco)
+        ganancias.append(ganancia)
+
+    return nombres, ganancias
 
 def seleccionar_tasa():
     """Permite seleccionar un banco, todos o una tasa personalizada."""
@@ -170,7 +154,8 @@ def main():
 
         # Opcion para calcular con todos los bancos
         if tasa_mensual == "todos":
-            comparar_bancos(capital_inicial, meses)
+            nombres, ganancias = comparar_bancos(capital_inicial, meses)
+            graficar_bancos(nombres, ganancias)
             return
 
         # Calculo normal con un solo banco
