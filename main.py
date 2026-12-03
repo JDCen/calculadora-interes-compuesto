@@ -181,7 +181,7 @@ def main():
     print(LOGO)
 
     while True:
-        print("===== CALCULADORA DE INVERSIÓN =====\n")
+        print("\n===== CALCULADORA DE INVERSIÓN =====\n")
         bienvenida = (
             "Bienvenido a la calculadora de inversión. Este programa le permitirá "
             "calcular el valor futuro de su inversión en diferentes entidades financieras."
