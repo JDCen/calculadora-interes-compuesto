@@ -277,13 +277,6 @@ def main():
         if tasa_ea == SALIR:
             return
 
- tasa_mensual = seleccionar_tasa()
-
-        if tasa_mensual == VOLVER:
-            continue
-        if tasa_mensual == SALIR:
-            return
-
         while True:
             entrada_meses = leer_entrada(
                 "\nIngrese la cantidad de meses"
@@ -337,7 +330,7 @@ def main():
             f"Rendimiento estimado: "
             f"${vf - capital_inicial:,.2f}"
         )
-        print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====\n\n\n")
+        print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====\n")
 
         continue
 
