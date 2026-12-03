@@ -27,7 +27,7 @@ def graficar_bancos(nombres, ganancias):
         edgecolor="black"
     )
 
-    plt.title("Comparacion de ganancias por entidad")
+    plt.title("Comparación de ganancias por entidad")
     plt.xlabel("Entidad financiera")
     plt.ylabel("Ganancia ($)")
 
