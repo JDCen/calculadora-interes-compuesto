@@ -1,3 +1,6 @@
+import shutil
+import textwrap
+
 from grafica import graficar_bancos
 
 def diccionario():
@@ -132,14 +135,20 @@ def valor_futuro(
 
 def main():
     try:
-        print("===== CALCULADORA DE INVERSION =====")
+        print("===== CALCULADORA DE INVERSION =====\n")
+        bienvenida = (
+            "Bienvenido a la calculadora de inversión. Este programa le permitirá "
+            "calcular el valor futuro de su inversión en diferentes entidades financieras."
+        )
+        ancho = shutil.get_terminal_size(fallback=(80, 24)).columns
+        print(textwrap.fill(bienvenida, width=ancho))
 
         capital_inicial = float(
-            input("Ingrese el monto inicial: ")
+            input("\nIngrese el monto inicial: ")
         )
 
         if capital_inicial < 0:
-            print("Error: el capital no puede ser negativo.")
+            print("\nError: el capital no puede ser negativo.")
             return
 
         tasa_mensual = seleccionar_tasa()
@@ -165,7 +174,7 @@ def main():
             meses
         )
 
-        print("\n===== RESULTADO DE LA INVERSION =====")
+        print("\n===== RESULTADO DE LA INVERSION =====\n")
         print(f"Capital inicial: ${capital_inicial:,.2f}")
         print(f"Tasa mensual: {tasa_mensual:.4f}%")
         print(f"Tiempo: {meses} meses")
@@ -177,7 +186,6 @@ def main():
 
     except ValueError:
         print("Error: ingrese valores numericos validos.")
-
 
 if __name__ == "__main__":
     main()
