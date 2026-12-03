@@ -321,7 +321,7 @@ def main():
             meses
         )
 
-        print("\n===== RESULTADO DE LA INVERSIÓN =====\n")
+        print("===== RESULTADO DE LA INVERSIÓN =====\n")
         print(f"Capital inicial: ${capital_inicial:,.2f}")
         print(f"Tasa efectiva anual: {tasa_ea:.4f}%")
         print(f"Tiempo: {meses} meses")
