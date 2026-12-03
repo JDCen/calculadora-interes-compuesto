@@ -1,3 +1,5 @@
+from grafica import graficar_bancos
+
 def diccionario():
     """Diccionario con las tasas efectivas anuales de los bancos."""
     entidades = {
@@ -36,9 +38,33 @@ def aproximar_e_taylor_rec(k=20):
         + aproximar_e_taylor_rec(k - 1)
     )
 
+def comparar_bancos(capital_inicial, meses):
+    entidades = diccionario()
+
+    nombres = []
+    ganancias = []
+
+    print("\nComparación de bancos:")
+    print(f"{'Banco':<20} {'Tasa mensual':<15} {'Valor futuro':<18} {'Ganancia':<15}")
+
+    for datos in entidades.values():
+        banco = datos["nombre"]
+        tasa_ea = datos["tasa_ea"]
+
+        tasa_mensual = ((1 + tasa_ea / 100) ** (1 / 12) - 1) * 100
+
+        vf = valor_futuro(capital_inicial, tasa_mensual, meses)
+        ganancia = vf - capital_inicial
+
+        print(f"{banco:<20} {tasa_mensual:<15.4f} ${vf:<17.2f} ${ganancia:<14.2f}")
+
+        nombres.append(banco)
+        ganancias.append(ganancia)
+
+    return nombres, ganancias
 
 def seleccionar_tasa():
-    """Permite seleccionar un banco o ingresar una tasa personalizada."""
+    """Permite seleccionar un banco, todos o una tasa personalizada."""
 
     entidades = diccionario()
 
@@ -51,6 +77,7 @@ def seleccionar_tasa():
         )
 
     print("7. Otros (Ingresar tasa mensual manualmente)")
+    print("8. Calcular con todos los bancos")
 
     while True:
         opcion = input("\nSeleccione una opcion: ")
@@ -59,8 +86,9 @@ def seleccionar_tasa():
             banco = entidades[opcion]["nombre"]
             tasa_ea = entidades[opcion]["tasa_ea"]
 
-            # Conversion de tasa efectiva anual a mensual
-            tasa_mensual = ((1 + tasa_ea / 100) ** (1 / 12) - 1) * 100
+            tasa_mensual = (
+                ((1 + tasa_ea / 100) ** (1 / 12) - 1) * 100
+            )
 
             print(f"\nEntidad seleccionada: {banco}")
             print(f"Tasa efectiva anual: {tasa_ea}%")
@@ -84,9 +112,11 @@ def seleccionar_tasa():
                 except ValueError:
                     print("Ingrese una tasa numerica valida.")
 
+        elif opcion == "8":
+            return "todos"
+
         else:
             print("Opcion no valida. Intente nuevamente.")
-
 
 def valor_futuro(
     capital_inicial,
@@ -122,6 +152,13 @@ def main():
             print("Error: los meses no pueden ser negativos.")
             return
 
+        # Opcion para calcular con todos los bancos
+        if tasa_mensual == "todos":
+            nombres, ganancias = comparar_bancos(capital_inicial, meses)
+            graficar_bancos(nombres, ganancias)
+            return
+
+        # Calculo normal con un solo banco
         vf = valor_futuro(
             capital_inicial,
             tasa_mensual,
