@@ -1,6 +1,5 @@
 import shutil
 import textwrap
-
 from grafica import graficar_bancos
 
 def diccionario():
@@ -83,7 +82,10 @@ def seleccionar_tasa():
     print("8. Calcular con todos los bancos")
 
     while True:
-        opcion = input("\nSeleccione una opcion: ")
+        opcion = leer_entrada("\nSeleccione una opción: ")
+
+        if opcion in (VOLVER, SALIR):
+            return opcion
 
         if opcion in entidades:
             banco = entidades[opcion]["nombre"]
@@ -101,10 +103,13 @@ def seleccionar_tasa():
 
         elif opcion == "7":
             while True:
+                entrada_tasa = leer_entrada("Ingrese la tasa mensual (%): ")
+
+                if entrada_tasa in (VOLVER, SALIR):
+                    return entrada_tasa
+
                 try:
-                    tasa = float(
-                        input("Ingrese la tasa mensual (%): ")
-                    )
+                    tasa = float(entrada_tasa)
 
                     if tasa < 0:
                         print("La tasa no puede ser negativa.")
@@ -113,28 +118,52 @@ def seleccionar_tasa():
                     return tasa
 
                 except ValueError:
-                    print("Ingrese una tasa numerica valida.")
+                    print("Ingrese una tasa numérica válida.")
 
         elif opcion == "8":
             return "todos"
 
         else:
-            print("Opcion no valida. Intente nuevamente.")
+            print("Opción no válida. Intente nuevamente.")
 
 def valor_futuro(
     capital_inicial,
     tasa_mensual_pct,
     meses
 ):
-    """Calcula el valor futuro con capitalizacion mensual."""
+    """Calcula el valor futuro con capitalización mensual."""
 
     tasa = tasa_mensual_pct / 100
 
     return capital_inicial * ((1 + tasa) ** meses)
 
+VOLVER = "__VOLVER__"
+SALIR = "__SALIR__"
+def leer_entrada(mensaje, permitir_volver=True):
+    opciones = (
+        "Escribe «volver» para regresar al menú principal o «salir» para cerrar la calculadora."
+        if permitir_volver
+        else "Escribe «salir» para cerrar la calculadora."
+    )
+    #ancho = shutil.get_terminal_size(fallback=(80, 24)).columns
+    #print(textwrap.fill(opciones, width=ancho))
+
+    mensaje = mensaje.rstrip()
+    if mensaje.endswith(":"):
+        mensaje = mensaje[:-1]
+
+    respuesta = input(f"{mensaje} ({opciones}): ").strip()
+
+    if respuesta.casefold() == "salir":
+        return SALIR
+
+    if permitir_volver and respuesta.casefold() == "volver":
+        return VOLVER
+
+    return respuesta
 
 def main():
-    try:
+    while True:
         print("===== CALCULADORA DE INVERSION =====\n")
         bienvenida = (
             "Bienvenido a la calculadora de inversión. Este programa le permitirá "
@@ -143,23 +172,58 @@ def main():
         ancho = shutil.get_terminal_size(fallback=(80, 24)).columns
         print(textwrap.fill(bienvenida, width=ancho))
 
-        capital_inicial = float(
-            input("\nIngrese el monto inicial: ")
-        )
+        while True:
+            entrada_capital = leer_entrada(
+                "\nIngrese el monto inicial: ",
+                permitir_volver=False
+            )
 
-        if capital_inicial < 0:
-            print("\nError: el capital no puede ser negativo.")
-            return
+            if entrada_capital == SALIR:
+                return
+
+            try:
+                capital_inicial = float(entrada_capital)
+            except ValueError:
+                print("Error: ingrese un monto numérico válido.")
+                continue
+
+            if capital_inicial < 0:
+                print("Error: el capital no puede ser negativo.")
+                continue
+
+            break
 
         tasa_mensual = seleccionar_tasa()
 
-        meses = int(
-            input("\nIngrese la cantidad de meses: ")
-        )
-
-        if meses < 0:
-            print("Error: los meses no pueden ser negativos.")
+        if tasa_mensual == VOLVER:
+            continue
+        if tasa_mensual == SALIR:
             return
+
+        while True:
+            entrada_meses = leer_entrada(
+                "\nIngrese la cantidad de meses: "
+            )
+
+            if entrada_meses == VOLVER:
+                break
+            if entrada_meses == SALIR:
+                return
+
+            try:
+                meses = int(entrada_meses)
+            except ValueError:
+                print("Error: ingrese una cantidad de meses numérica.")
+                continue
+
+            if meses < 0:
+                print("Error: los meses no pueden ser negativos.")
+                continue
+
+            break
+
+        if entrada_meses == VOLVER:
+            continue
 
         # Opcion para calcular con todos los bancos
         if tasa_mensual == "todos":
@@ -183,9 +247,7 @@ def main():
             f"Rendimiento estimado: "
             f"${vf - capital_inicial:,.2f}"
         )
-
-    except ValueError:
-        print("Error: ingrese valores numericos validos.")
+        return
 
 if __name__ == "__main__":
     main()
