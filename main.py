@@ -1,4 +1,8 @@
+
+import shutil
+import textwrap
 from grafica import graficar_bancos
+
 
 def diccionario():
     """Diccionario con las tasas efectivas anuales de los bancos."""
@@ -38,30 +42,97 @@ def aproximar_e_taylor_rec(k=20):
         + aproximar_e_taylor_rec(k - 1)
     )
 
+
+def aproximar_ln(x, n=100):
+    """Aproxima el logaritmo natural mediante una serie."""
+    if x <= 0:
+        raise ValueError("x debe ser mayor que 0.")
+
+    z = (x - 1) / (x + 1)
+    suma = 0
+
+    for k in range(n):
+        suma += (z ** (2 * k + 1)) / (2 * k + 1)
+
+    return 2 * suma
+
+
+def valor_futuro(capital_inicial, tasa_ea_pct, meses):
+    """Calcula el valor futuro mediante capitalizacion continua."""
+
+    e = aproximar_e_taylor_rec(20)
+
+    tasa_ea = tasa_ea_pct / 100
+    tasa_continua = aproximar_ln(1 + tasa_ea)
+
+    tiempo = meses / 12
+
+    return capital_inicial * (e ** (tasa_continua * tiempo))
+
+
 def comparar_bancos(capital_inicial, meses):
+    """Compara las ganancias de todos los bancos."""
+
     entidades = diccionario()
 
     nombres = []
     ganancias = []
 
-    print("\nComparación de bancos:")
-    print(f"{'Banco':<20} {'Tasa mensual':<15} {'Valor futuro':<18} {'Ganancia':<15}")
+    print("\nComparacion de bancos:")
+    print(
+        f"{'Banco':<20} {'Tasa E.A.':<15} "
+        f"{'Valor futuro':<18} {'Ganancia':<15}"
+    )
 
     for datos in entidades.values():
         banco = datos["nombre"]
         tasa_ea = datos["tasa_ea"]
 
-        tasa_mensual = ((1 + tasa_ea / 100) ** (1 / 12) - 1) * 100
-
-        vf = valor_futuro(capital_inicial, tasa_mensual, meses)
+        vf = valor_futuro(capital_inicial, tasa_ea, meses)
         ganancia = vf - capital_inicial
 
-        print(f"{banco:<20} {tasa_mensual:<15.4f} ${vf:<17.2f} ${ganancia:<14.2f}")
+        print(
+            f"{banco:<20} {tasa_ea:<15.4f} "
+            f"${vf:<17.2f} ${ganancia:<14.2f}"
+        )
 
         nombres.append(banco)
         ganancias.append(ganancia)
 
     return nombres, ganancias
+
+
+VOLVER = "__VOLVER__"
+SALIR = "__SALIR__"
+
+
+def leer_entrada(mensaje, permitir_volver=True):
+    """Lee datos y permite regresar o salir del programa."""
+
+    opciones = (
+        "Escribe «volver» para regresar al menu principal "
+        "o «salir» para cerrar la calculadora."
+        if permitir_volver
+        else "Escribe «salir» para cerrar la calculadora."
+    )
+
+    mensaje = mensaje.rstrip()
+
+    if mensaje.endswith(":"):
+        mensaje = mensaje[:-1]
+
+    respuesta = input(
+        f"{mensaje} ({opciones}): "
+    ).strip()
+
+    if respuesta.casefold() == "salir":
+        return SALIR
+
+    if permitir_volver and respuesta.casefold() == "volver":
+        return VOLVER
+
+    return respuesta
+
 
 def seleccionar_tasa():
     """Permite seleccionar un banco, todos o una tasa personalizada."""
@@ -76,32 +147,35 @@ def seleccionar_tasa():
             f"- Tasa E.A.: {datos['tasa_ea']}%"
         )
 
-    print("7. Otros (Ingresar tasa mensual manualmente)")
+    print("7. Otros (Ingresar tasa efectiva anual manualmente)")
     print("8. Calcular con todos los bancos")
 
     while True:
-        opcion = input("\nSeleccione una opcion: ")
+        opcion = leer_entrada("\nSeleccione una opcion: ")
+
+        if opcion in (VOLVER, SALIR):
+            return opcion
 
         if opcion in entidades:
             banco = entidades[opcion]["nombre"]
             tasa_ea = entidades[opcion]["tasa_ea"]
 
-            tasa_mensual = (
-                ((1 + tasa_ea / 100) ** (1 / 12) - 1) * 100
-            )
-
             print(f"\nEntidad seleccionada: {banco}")
             print(f"Tasa efectiva anual: {tasa_ea}%")
-            print(f"Tasa efectiva mensual: {tasa_mensual:.4f}%")
 
-            return tasa_mensual
+            return tasa_ea
 
         elif opcion == "7":
             while True:
+                entrada_tasa = leer_entrada(
+                    "Ingrese la tasa efectiva anual (%)"
+                )
+
+                if entrada_tasa in (VOLVER, SALIR):
+                    return entrada_tasa
+
                 try:
-                    tasa = float(
-                        input("Ingrese la tasa mensual (%): ")
-                    )
+                    tasa = float(entrada_tasa)
 
                     if tasa < 0:
                         print("La tasa no puede ser negativa.")
@@ -118,56 +192,101 @@ def seleccionar_tasa():
         else:
             print("Opcion no valida. Intente nuevamente.")
 
-def valor_futuro(
-    capital_inicial,
-    tasa_mensual_pct,
-    meses
-):
-    """Calcula el valor futuro con capitalizacion mensual."""
-
-    tasa = tasa_mensual_pct / 100
-
-    return capital_inicial * ((1 + tasa) ** meses)
-
 
 def main():
-    try:
-        print("===== CALCULADORA DE INVERSION =====")
+    while True:
+        print("\n===== CALCULADORA DE INVERSION =====\n")
 
-        capital_inicial = float(
-            input("Ingrese el monto inicial: ")
+        bienvenida = (
+            "Bienvenido a la calculadora de inversion. "
+            "Este programa le permitira calcular el valor "
+            "futuro de su inversion mediante capitalizacion "
+            "continua y comparar diferentes entidades financieras."
         )
 
-        if capital_inicial < 0:
-            print("Error: el capital no puede ser negativo.")
+        ancho = shutil.get_terminal_size(
+            fallback=(80, 24)
+        ).columns
+
+        print(textwrap.fill(bienvenida, width=ancho))
+
+        while True:
+            entrada_capital = leer_entrada(
+                "\nIngrese el monto inicial",
+                permitir_volver=False
+            )
+
+            if entrada_capital == SALIR:
+                return
+
+            try:
+                capital_inicial = float(entrada_capital)
+
+            except ValueError:
+                print("Error: ingrese un monto numerico valido.")
+                continue
+
+            if capital_inicial < 0:
+                print("Error: el capital no puede ser negativo.")
+                continue
+
+            break
+
+        tasa_ea = seleccionar_tasa()
+
+        if tasa_ea == VOLVER:
+            continue
+
+        if tasa_ea == SALIR:
             return
 
-        tasa_mensual = seleccionar_tasa()
+        while True:
+            entrada_meses = leer_entrada(
+                "\nIngrese la cantidad de meses"
+            )
 
-        meses = int(
-            input("\nIngrese la cantidad de meses: ")
-        )
+            if entrada_meses == VOLVER:
+                break
 
-        if meses < 0:
-            print("Error: los meses no pueden ser negativos.")
-            return
+            if entrada_meses == SALIR:
+                return
 
-        # Opcion para calcular con todos los bancos
-        if tasa_mensual == "todos":
-            nombres, ganancias = comparar_bancos(capital_inicial, meses)
+            try:
+                meses = int(entrada_meses)
+
+            except ValueError:
+                print("Error: ingrese una cantidad de meses numerica.")
+                continue
+
+            if meses < 0:
+                print("Error: los meses no pueden ser negativos.")
+                continue
+
+            break
+
+        if entrada_meses == VOLVER:
+            continue
+
+        # Calcular con todos los bancos.
+        if tasa_ea == "todos":
+            nombres, ganancias = comparar_bancos(
+                capital_inicial,
+                meses
+            )
+
             graficar_bancos(nombres, ganancias)
             return
 
-        # Calculo normal con un solo banco
+        # Calculo individual.
         vf = valor_futuro(
             capital_inicial,
-            tasa_mensual,
+            tasa_ea,
             meses
         )
 
-        print("\n===== RESULTADO DE LA INVERSION =====")
+        print("\n===== RESULTADO DE LA INVERSION =====\n")
         print(f"Capital inicial: ${capital_inicial:,.2f}")
-        print(f"Tasa mensual: {tasa_mensual:.4f}%")
+        print(f"Tasa efectiva anual: {tasa_ea:.4f}%")
         print(f"Tiempo: {meses} meses")
         print(f"Valor futuro estimado: ${vf:,.2f}")
         print(
@@ -175,8 +294,7 @@ def main():
             f"${vf - capital_inicial:,.2f}"
         )
 
-    except ValueError:
-        print("Error: ingrese valores numericos validos.")
+        return
 
 
 if __name__ == "__main__":
