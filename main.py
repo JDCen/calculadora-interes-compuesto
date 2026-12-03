@@ -231,8 +231,9 @@ def leer_entrada(mensaje, permitir_volver=True):
     return respuesta
 
 def main():
+    print(LOGO)
     while True:
-        print("\n===== CALCULADORA DE INVERSIÓN =====\n")
+        print("===== CALCULADORA DE INVERSIÓN =====\n")
 
         bienvenida = (
             "Bienvenido a la calculadora de inversión. "
