@@ -145,8 +145,6 @@ def leer_entrada(mensaje, permitir_volver=True):
         if permitir_volver
         else "Escribe «salir» para cerrar la calculadora."
     )
-    #ancho = shutil.get_terminal_size(fallback=(80, 24)).columns
-    #print(textwrap.fill(opciones, width=ancho))
 
     mensaje = mensaje.rstrip()
     if mensaje.endswith(":"):
