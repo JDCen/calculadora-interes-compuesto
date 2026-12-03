@@ -187,7 +187,7 @@ def seleccionar_tasa():
         elif opcion == "7":
             while True:
                 entrada_tasa = leer_entrada(
-                    "Ingrese la tasa efectiva anual (%)"
+                    "\nIngrese la tasa efectiva anual (%)"
                 )
 
                 if entrada_tasa in (VOLVER, SALIR):
@@ -236,7 +236,9 @@ def leer_entrada(mensaje, permitir_volver=True):
 
 def main():
     print(LOGO)
-    while True:
+    while True:      
+        print("                             |")
+        print("                             |")
         print("============================================================")
         print("$================ CALCULADORA DE INVERSIÓN ================$")
         print("============================================================\n")
@@ -282,7 +284,7 @@ def main():
         if tasa_ea == VOLVER:
             continue
 
-        if tasa_ea == SALIR:
+        if tasa_ea == SALIR: 
             return
 
         while True:
@@ -322,9 +324,9 @@ def main():
             graficar_bancos(nombres, ganancias)
 
             print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====")
-            print("                         -")
-            print("                         -")
-            print("                         -\n")
+            print("                         |")
+            print("                         |")
+            print("                         |\n")
             continue
 
         # Calculo individual.
@@ -334,7 +336,7 @@ def main():
             meses
         )
 
-        print("===== RESULTADO DE LA INVERSIÓN =====\n")
+        print("\n===== RESULTADO DE LA INVERSIÓN =====\n")
         print(f"Capital inicial: ${capital_inicial:,.2f}")
         print(f"Tasa efectiva anual: {tasa_ea:.4f}%")
         print(f"Tiempo: {meses} meses")
@@ -344,9 +346,9 @@ def main():
             f"${vf - capital_inicial:,.2f}"
         )
         print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====")
-        print("                         -")
-        print("                         -")
-        print("                         -\n")
+        print("                         |")
+        print("                         |")
+        print("                         |\n")
 
         continue
 
