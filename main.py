@@ -2,6 +2,20 @@ import shutil
 import textwrap
 from grafica import graficar_bancos
 
+LOGO = r"""
++-----------------------------------------------------------+
+|                  INTERES COMPUESTO                        |
+|                    CALCULADORA CLI                        |
+|                                                           |
+|   +----------------+                         *            |
+|   | P (1 + i)^n    |                     *   |            |
+|   |  $   %   =     |                 *   |   |            |
+|   +----------------+             *   |   |   |            |
+|                               ___|___|___|___|___         |
+|                                     CRECIMIENTO           |
++-----------------------------------------------------------+
+"""
+
 def diccionario():
     """Diccionario con las tasas efectivas anuales de los bancos."""
     entidades = {
@@ -61,8 +75,11 @@ def comparar_bancos(capital_inicial, meses):
         print(f"{banco:<20} {tasa_mensual:<15.4f} ${vf:<17.2f} ${ganancia:<14.2f}")
 
         nombres.append(banco)
-        ganancias.append(ganancia)
-
+        ganancias.append(ganancia)      
+    
+    print("\nSe generará un gráfico comparativo de las ganancias por entidad financiera.")
+    print("\nCierre la ventana del gráfico para continuar.")
+    print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====\n\n\n")
     return nombres, ganancias
 
 def seleccionar_tasa():
@@ -161,8 +178,10 @@ def leer_entrada(mensaje, permitir_volver=True):
     return respuesta
 
 def main():
+    print(LOGO)
+
     while True:
-        print("===== CALCULADORA DE INVERSION =====\n")
+        print("===== CALCULADORA DE INVERSIÓN =====\n")
         bienvenida = (
             "Bienvenido a la calculadora de inversión. Este programa le permitirá "
             "calcular el valor futuro de su inversión en diferentes entidades financieras."
@@ -227,7 +246,7 @@ def main():
         if tasa_mensual == "todos":
             nombres, ganancias = comparar_bancos(capital_inicial, meses)
             graficar_bancos(nombres, ganancias)
-            return
+            continue
 
         # Calculo normal con un solo banco
         vf = valor_futuro(
@@ -245,7 +264,9 @@ def main():
             f"Rendimiento estimado: "
             f"${vf - capital_inicial:,.2f}"
         )
-        return
+        print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====\n\n\n")
+
+        continue
 
 if __name__ == "__main__":
     main()
