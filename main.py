@@ -7,11 +7,11 @@ LOGO = r"""
 |                  INTERÉS COMPUESTO                        |
 |                    CALCULADORA CLI                        |
 |                                                           |
-|   +----------------+                         *            |
-|   | P (1 + i)^n    |                     *   |            |
-|   |  $   %   =     |                 *   |   |            |
-|   +----------------+             *   |   |   |            |
-|                               ___|___|___|___|___         |
+|   +---------------------+                        *        |
+|   | P * e^(r_cont * t)  |                    *   |        |
+|   |      $   %   =      |                *   |   |        |
+|   +---------------------+            *   |   |   |        |
+|                               ___|___|___|___|___|        |
 |                                     CRECIMIENTO           |
 +-----------------------------------------------------------+
 """
@@ -54,7 +54,9 @@ def aproximar_e_taylor_rec(k=20):
         + aproximar_e_taylor_rec(k - 1)
     )
 
-
+# Referencia: aproximación de ln(x) mediante la serie
+# ln(x) = 2 * sum(z**(2k + 1) / (2k + 1)), con z = (x - 1) / (x + 1).
+# Implementación elaborada con apoyo de GitHub Copilot.
 def aproximar_ln(x, n=100):
     """Aproxima el logaritmo natural mediante una serie."""
     if x <= 0:
@@ -68,7 +70,9 @@ def aproximar_ln(x, n=100):
 
     return 2 * suma
 
-
+# Referencia: fórmula de capitalización continua VF = P * e**(r_cont * t),
+# con r_cont = ln(1 + tasa_EA) y t expresado en años.
+# Implementación elaborada con apoyo de GitHub Copilot.
 def valor_futuro(capital_inicial, tasa_ea_pct, meses):
     """Calcula el valor futuro mediante capitalizacion continua."""
 
@@ -113,7 +117,11 @@ def comparar_bancos(capital_inicial, meses):
     
     print("\nSe generará un gráfico comparativo de las ganancias por entidad financiera.")
     print("\nCierre la ventana del gráfico para continuar.")
-    print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====\n\n\n")
+    print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====")
+    print("                         -")
+    print("                         -")
+    print("                         -\n")
+
     return nombres, ganancias
 
 
@@ -154,7 +162,7 @@ def seleccionar_tasa():
 
     entidades = diccionario()
 
-    print("\n===== SELECCION DE ENTIDAD FINANCIERA =====")
+    print("\n===== SELECCIÓN DE ENTIDAD FINANCIERA =====")
 
     for opcion, datos in entidades.items():
         print(
@@ -233,7 +241,10 @@ def leer_entrada(mensaje, permitir_volver=True):
 def main():
     print(LOGO)
     while True:
-        print("===== CALCULADORA DE INVERSIÓN =====\n")
+        print("============================================================")
+        print("$================ CALCULADORA DE INVERSIÓN ================$")
+        print("============================================================\n")
+
 
         bienvenida = (
             "Bienvenido a la calculadora de inversión. "
@@ -331,7 +342,10 @@ def main():
             f"Rendimiento estimado: "
             f"${vf - capital_inicial:,.2f}"
         )
-        print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====\n")
+        print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====")
+        print("                         -")
+        print("                         -")
+        print("                         -\n")
 
         continue
 
