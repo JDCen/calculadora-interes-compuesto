@@ -113,14 +113,10 @@ def comparar_bancos(capital_inicial, meses):
         )
 
         nombres.append(banco)
-        ganancias.append(ganancia)      
-    
+        ganancias.append(ganancia)   
+
     print("\nSe generará un gráfico comparativo de las ganancias por entidad financiera.")
-    print("\nCierre la ventana del gráfico para continuar.")
-    print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====")
-    print("                         -")
-    print("                         -")
-    print("                         -\n")
+    print("\nCierre la ventana del gráfico para continuar...")
 
     return nombres, ganancias
 
@@ -304,7 +300,7 @@ def main():
                 meses = int(entrada_meses)
 
             except ValueError:
-                print("Error: ingrese una cantidad de meses numérica.")
+                print("Error: ingrese una cantidad de meses numérica entera.")
                 continue
 
             if meses < 0:
@@ -324,6 +320,11 @@ def main():
             )
 
             graficar_bancos(nombres, ganancias)
+
+            print("\n=====¡GRACIAS POR UTILIZAR LA CALCULADORA!=====")
+            print("                         -")
+            print("                         -")
+            print("                         -\n")
             continue
 
         # Calculo individual.

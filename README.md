@@ -16,8 +16,6 @@ Proyecto final de *Introducción a las Ciencias de la Computación y la Programa
 - [Validación de entradas](#validación-de-entradas)
 - [Ejemplo de ejecución](#ejemplo-de-ejecución)
 - [Pruebas manuales](#pruebas-manuales)
-- [Limitaciones](#limitaciones)
-- [Uso de inteligencia artificial y referencias](#uso-de-inteligencia-artificial-y-referencias)
 - [Equipo](#equipo)
 
 ## Funcionalidades
@@ -169,31 +167,12 @@ Ganancia:      $120,000.00
 | 8 | `salir` en cualquier prompt | El programa termina sin error |
 | 9 | Opción 8 | Tabla con 6 filas y gráfica con 6 barras |
 
-## Limitaciones
-
-- Las **tasas están fijas en el código**, sin fuente ni fecha de consulta verificadas. Antes de presentarlas como vigentes, hay que documentar fuente y fecha.
-- Se supone una **tasa constante** durante todo el plazo.
-- `aproximar_ln` usa 100 términos: con tasas extremadamente altas (`z` cercano a 1) la aproximación pierde precisión.
-- No se guardan resultados ni gráficas en archivos de manera automática o como parte del flujo persé.
-- La tabla comparativa conserva el orden de las entidades; no ordena ni recomienda la mejor.
-
-## Uso de inteligencia artificial y referencias
-
-- **Herramientas de IA usadas:** Copilot, para redacción de documentación, revisión de código, sugerencias de pruebas. Especialmente se uso IA como apoyo para aproximar el logaritmo natural y convertir la tasa efectiva anual a una tasa continua equivalente. Después se aplica esa tasa en la fórmula del valor futuro. Aunque el usuario ingresa el plazo en meses, se convierte a años para que coincida con la unidad anual de la tasa.
-
-- **Qué se aceptó, se modificó o se descartó:** se aceptó `aproximar_ln()`. Se incorporaron `factorial_rec()` y `aproximar_e_taylor_rec()` al cálculo, y se trasladó el manejo de `ValueError` a cada entrada.
-
--  Función `aproximar_ln(x, n=100)` (apoyo de la IA).**
-Para calcular el logaritmo natural necesario en esa conversión se añadió `aproximar_ln(x, n=100)`. La función aproxima ln(x) mediante una serie, sin usar el módulo `math`. 
-
-- Referencias técnicas: documentación de Python, `matplotlib`, serie de Taylor de `e^x`, serie de `ln(x)` mediante `atanh`. Fuente y fecha de las tasas: `2026`.
-
 ## Equipo
 
 | Integrante | Rol principal |
 |---|---|
-| `Duban Antonio Rincón Pérez`| `[Cálculo y reglas matemáticas]` |
-| `Juan Sebastian Diaz Muñoz` | `[Flujo CLI y navegación]` |
+| `Duban Antonio Rincón Pérez`| `Cálculo y reglas matemáticas` |
+| `Juan Sebastian Diaz Muñoz` | `Flujo CLI y navegación` |
 | `José David Moyano Salazar` | `Pruebas, control de calidad (QA) y experiencia de usuario en la CLI` |
 
 El detalle de las contribuciones y su relación con el historial de commits está en el **reporte técnico**.
