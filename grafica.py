@@ -1,4 +1,3 @@
-
 import matplotlib.pyplot as plt
 
 def graficar_bancos(nombres, ganancias):
